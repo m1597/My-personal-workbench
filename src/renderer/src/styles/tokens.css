@@ -23,7 +23,7 @@
   --base: #202227;
   --backdrop: #171a20ad;
   --solid-surface: #282c34;
-  --menu-surface: #252a33ed;
+  --menu-surface: #222429ed;
   --glass: #ffffff08;
   --control: #ffffff0c;
   --hover: #ffffff12;
@@ -31,39 +31,6 @@
   --tab-active: #ffffff19;
   --highlight: #ffffff18;
   --on-accent: #12243a;
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-  --text: #243247;
-  --text-secondary: #51627b;
-  --text-muted: #69778b;
-  --accent: #2675c9;
-  --accent-hover: #1e65b5;
-  --accent-soft: #dceafd;
-  --accent-border: #76a9e0;
-  --accent-preview: #a8caef;
-  --icon-muted: #7591b2;
-  --drop: #2675c91c;
-  --shadow: #273b611f;
-  --shadow-soft: #3857830c;
-  --scrim: #304c7829;
-  --stroke: #c8d2e17a;
-  --stroke-strong: #94a3b8;
-  --preview-muted: #d9e3f1;
-  --tint-blue: #a9c8f442;
-  --tint-violet: #d3c8ec40;
-  --canvas: #eef4fa55;
-  --base: #eef2fa;
-  --backdrop: #edf3fa9c;
-  --solid-surface: #f8fafe;
-  --menu-surface: #f7faffd9;
-  --glass: #ffffff66;
-  --control: #ffffff80;
-  --hover: #ffffff99;
-  --edge-highlight: #ffffffb3;
-  --tab-active: #ffffffd9;
-  --highlight: #ffffff;
-  --on-accent: #ffffff;
 }
 :root {
   --font-ui:
@@ -74,12 +41,12 @@
   --line-height-body: 1.9;
   --line-height-hint: 1.7;
   --opacity-disabled: 0.45;
-  --font-size-caption: 12px;
-  --font-size-control: 13px;
-  --font-size-body: 14px;
-  --font-size-heading: 16px;
-  --font-size-empty: 18px;
-  --font-size-title: 24px;
+  --font-size-caption: calc(12px + var(--workbench-type-offset, 0px));
+  --font-size-control: calc(13px + var(--workbench-type-offset, 0px));
+  --font-size-body: calc(14px + var(--workbench-type-offset, 0px));
+  --font-size-heading: calc(16px + var(--workbench-type-offset, 0px));
+  --font-size-empty: calc(18px + var(--workbench-type-offset, 0px));
+  --font-size-title: calc(24px + var(--workbench-type-offset, 0px));
   --space-7: 7px;
   --space-16: 16px;
   --space-18: 18px;
@@ -118,4 +85,45 @@
   --shadow-dialog: 0 18px 70px var(--scrim);
   --material-popup: blur(28px);
   --material-panel: blur(24px) saturate(125%);
+}
+
+/* Default glass surface. Material is a UI overlay over native Acrylic. */
+:root {
+  --workbench-tint-dark: #0b0d10;
+  --workbench-tint-light: #272c32;
+  --workbench-tint: color-mix(
+    in srgb,
+    var(--workbench-tint-dark),
+    var(--workbench-tint-light) calc(var(--material-light, 1) * 100%)
+  );
+  --workbench-popup-tint: color-mix(in srgb, var(--workbench-tint) 72%, var(--icon-muted));
+  --workbench-material: color-mix(
+    in srgb,
+    var(--workbench-tint) calc(55% + var(--material-opacity, 0) * 45%),
+    transparent
+  );
+  --shell-surface: transparent;
+  --panel-surface: var(--glass);
+  --panel-shadow: var(--shadow-panel);
+  --panel-filter: none;
+  --shell-header-height: 40px;
+  --shell-toolbar-height: 36px;
+  --panel-tab-height: 38px;
+  --module-row-height: 36px;
+  --panel-radius: 10px;
+  --panel-tab-radius: 6px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --shell-surface: var(--base);
+    --panel-surface: var(--solid-surface);
+    --panel-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  :root {
+    --shell-surface: Canvas;
+    --panel-surface: Canvas;
+    --panel-filter: none;
+  }
 }

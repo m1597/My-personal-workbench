@@ -1,0 +1,338 @@
+.music-release-news,
+.music-album-editions {
+  display: grid;
+  gap: var(--space-8);
+  margin: var(--space-12) auto;
+  max-width: 860px;
+  padding: var(--space-12);
+  background: var(--glass);
+  border: 1px solid var(--stroke);
+  border-radius: var(--panel-radius);
+}
+.music-release-news header,
+.artist-management form,
+.music-album-editions label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+.artist-management {
+  display: grid;
+  gap: var(--space-8);
+}
+.music-release-news ul,
+.music-album-editions ol {
+  margin: 0;
+  padding: 0;
+}
+.music-release-news li,
+.music-album-editions li {
+  justify-content: space-between;
+}
+.music-release-news li small,
+.music-album-editions li small {
+  display: block;
+}
+.music-album-editions > button {
+  justify-self: start;
+}
+.edition-select {
+  max-width: 100%;
+  min-width: 0;
+}
+.lx-panel .version-group details {
+  width: 100%;
+}
+.lx-panel .version-group summary {
+  cursor: pointer;
+  padding: var(--space-8);
+}
+.lx-panel .version-group ul {
+  padding-inline-start: var(--space-12);
+  min-height: 0;
+}
+
+.music-release-news .release-event {
+  display: grid;
+  justify-content: stretch;
+  gap: var(--space-8);
+}
+.release-event-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-8);
+}
+.release-track-picker {
+  padding-inline-start: var(--space-12);
+}
+.release-track-picker ol {
+  margin: 0;
+  padding: 0;
+}
+
+.followed-artists {
+  display: grid;
+  gap: var(--space-12);
+  padding-top: var(--space-16);
+  margin-top: var(--space-8);
+  border-top: 1px solid var(--stroke);
+}
+.music-release-news header {
+  justify-content: space-between;
+}
+.followed-artist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(88px, 100%), 1fr));
+  gap: var(--space-8);
+}
+.followed-artist-card {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  align-items: start;
+  gap: var(--space-4);
+}
+.artist-management form > .fui-Input {
+  flex: 1;
+  min-width: 0;
+}
+.artist-search-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+.artist-follow-button {
+  white-space: nowrap;
+}
+.artist-follow-button .follow-cancel,
+.artist-follow-button:is(:hover, :focus-visible) .follow-status {
+  display: none;
+}
+.artist-follow-button:is(:hover, :focus-visible) .follow-cancel {
+  display: inline;
+}
+.artist-home-link {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-8);
+  color: var(--text);
+  font: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--panel-radius);
+  cursor: pointer;
+}
+.artist-home-link:hover {
+  background: var(--control);
+  border-color: var(--stroke);
+}
+.artist-home-link:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.artist-home-link > .album-art,
+.artist-home-link > .catalog-artist-portrait {
+  width: min(100%, 60px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.artist-home-link > span:last-child {
+  overflow-wrap: anywhere;
+}
+.release-event-head > .album-art {
+  flex: none;
+  width: 48px;
+}
+.release-event-head > div {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.artist-discography {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.similar-artists {
+  display: grid;
+  gap: var(--space-8);
+}
+.similar-artists h3 {
+  margin: 0;
+}
+.missing-track-actions {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+.missing-track-actions > [role="combobox"] {
+  min-width: 0;
+}
+
+.catalog-text-link {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  text-align: start;
+  padding: 0;
+  cursor: pointer;
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.catalog-text-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.catalog-text-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.library-artist-link {
+  font-size: var(--font-size-caption);
+  color: var(--text-secondary);
+  justify-self: start;
+  width: fit-content;
+}
+.library-row .library-album .catalog-text-link {
+  width: fit-content;
+  vertical-align: middle;
+}
+.library-row [data-audio-drag] {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  color: var(--text-secondary);
+  cursor: grab;
+}
+.library-row [data-audio-drag]:hover {
+  color: var(--accent);
+}
+.library-catalog-home {
+  container: catalog-home / inline-size;
+  display: grid;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-16);
+}
+.catalog-columns,
+.catalog-songs,
+.catalog-releases {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--space-12);
+}
+.library-catalog-home header {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.library-catalog-home :is(li, .catalog-text-link, li strong, li small) {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.library-catalog-home .catalog-releases > button {
+  justify-self: start;
+}
+@container catalog-home (min-width: 640px) {
+  .library-catalog-home[data-artist="true"] .catalog-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-20);
+  }
+}
+.library-catalog-home > button:first-child {
+  justify-self: start;
+}
+.library-catalog-home h2,
+.library-catalog-home h3,
+.library-catalog-home p {
+  margin: 0;
+}
+.library-catalog-home ol {
+  margin: 0;
+  padding: 0;
+}
+.library-catalog-home li > div {
+  flex: 1;
+  min-width: 0;
+}
+.library-catalog-home small {
+  display: block;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 540px) {
+  .music-shell .library-row > .library-album:has(button) {
+    display: block;
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+}
+
+.catalog-release-link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+.catalog-release-link .album-art {
+  width: 48px;
+  flex: none;
+}
+
+.catalog-artist-portrait {
+  display: block;
+  flex: none;
+  width: 42px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 50%;
+  align-self: start;
+}
+.artist-home-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+.catalog-artist-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 10%;
+}
+.library-catalog-home header > .catalog-artist-portrait {
+  float: left;
+  width: 64px;
+  margin-inline-end: var(--space-12);
+}
+.music-shell button.music-detail-back {
+  justify-self: start;
+  flex: none;
+  min-width: 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+.song-credit-links {
+  overflow-wrap: anywhere;
+}
+
+.catalog-artist-portrait[data-fallback="true"] {
+  filter: grayscale(0.75) hue-rotate(26deg);
+}

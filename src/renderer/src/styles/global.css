@@ -4,7 +4,6 @@
   font-weight: var(--font-weight-regular);
   font-size: var(--font-size-body);
   color: var(--text);
-  background: var(--base);
 
   --bg: var(--base);
   --surface: var(--control);
@@ -26,7 +25,7 @@ button,
 input {
   font: inherit;
 }
-button {
+:where(button:not(.fui-Button)) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -37,19 +36,17 @@ button {
   cursor: pointer;
   border-radius: var(--radius-6);
 }
-button:hover {
+:where(button:not(.fui-Button)):hover {
   background: var(--hover);
 }
-button:focus-visible,
-input:focus-visible {
+button:not(.fui-Button):focus-visible,
+input:not(.fui-Input__input):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
 }
 button,
 kbd,
-.app-header,
-.workspace-toolbar,
-.statusbar {
+.app-header {
   user-select: none;
 }
 svg {
@@ -64,39 +61,14 @@ svg {
     radial-gradient(ellipse at 10% 90%, var(--tint-blue), transparent 55%),
     radial-gradient(ellipse at 90% 15%, var(--tint-violet), transparent 55%), var(--backdrop);
 }
-:root[data-backdrop="acrylic"] {
-  background: transparent;
-}
-:root:not([data-backdrop="acrylic"]) {
-  background: var(--base);
-}
 .app-header {
-  height: 66px;
+  height: var(--shell-header-height);
   flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: var(--space-16);
   padding: 0 var(--space-18);
   border-bottom: 1px solid var(--glass);
-}
-.brand {
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-}
-.project-name {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  min-width: 126px;
-}
-.project-name > span {
-  color: var(--muted);
-  font-size: var(--font-size-caption);
-}
-.project-name strong {
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-medium);
 }
 .header-spacer {
   flex: 1;
@@ -117,13 +89,6 @@ svg {
   background: var(--accent-soft);
   color: var(--accent);
 }
-.workspace-label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-7);
-  color: var(--muted);
-  font-size: var(--font-size-control);
-}
 .accent-dot {
   width: 5px;
   height: 5px;
@@ -131,18 +96,6 @@ svg {
   flex-shrink: 0;
   background: var(--accent);
   border-radius: 50%;
-}
-.header-divider {
-  width: 1px;
-  height: 20px;
-  background: var(--line);
-  margin: 0 var(--space-negative-5);
-}
-.reset-button {
-  height: 30px;
-  padding: 0 var(--space-11);
-  background: var(--hover);
-  font-size: var(--font-size-control);
 }
 .avatar {
   display: grid;
@@ -154,95 +107,10 @@ svg {
   border-radius: 50%;
   font-size: var(--font-size-control);
 }
-.workspace-toolbar {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  height: 43px;
-  padding: 0 var(--space-16);
-  gap: var(--space-16);
-  border-bottom: 1px solid var(--stroke);
-}
-.workspace-title {
-  display: flex;
-  gap: var(--space-9);
-  align-items: center;
-  font-size: var(--font-size-control);
-  color: var(--text-secondary);
-}
-.toolbar-divider {
-  height: 14px;
-  width: 1px;
-  background: var(--line);
-}
-.toolbar-hint {
-  font-size: var(--font-size-control);
-  color: var(--text-muted);
-}
-.module-shortcuts {
-  display: flex;
-  gap: var(--space-3);
-}
 .docking-area {
   flex: 1;
   min-height: 0;
   padding: var(--space-8) var(--space-12) var(--space-12);
-}
-.statusbar {
-  display: flex;
-  gap: var(--space-13);
-  align-items: center;
-  height: 28px;
-  flex-shrink: 0;
-  padding: 0 var(--space-15);
-  color: var(--text-muted);
-  font-size: var(--font-size-caption);
-  border-top: 1px solid var(--stroke);
-}
-.statusbar > span {
-  display: flex;
-  gap: var(--space-6);
-  align-items: center;
-}
-.status-separator {
-  height: 10px;
-  width: 1px;
-  background: var(--line);
-}
-.menu-anchor {
-  position: relative;
-}
-.dropdown-menu {
-  position: absolute;
-  top: 38px;
-  left: 0;
-  width: 210px;
-  padding: var(--space-7);
-  background: var(--menu-surface);
-  backdrop-filter: var(--material-popup);
-  border: 1px solid var(--edge-highlight);
-  border-radius: var(--radius-9);
-  z-index: 10000;
-  box-shadow: var(--shadow-menu);
-}
-.dropdown-menu button {
-  width: 100%;
-  justify-content: space-between;
-  padding: var(--space-9) var(--space-10);
-  font-size: var(--font-size-control);
-}
-.dropdown-menu button svg {
-  color: var(--accent);
-}
-.menu-title {
-  color: var(--muted);
-  font-size: var(--font-size-control);
-  padding: var(--space-5) var(--space-10) var(--space-8);
-}
-.menu-divider {
-  height: 1px;
-  background: var(--line);
-  margin: var(--space-6) var(--space-3);
 }
 .dockview-theme-workbench {
   height: 100%;
@@ -270,8 +138,6 @@ svg {
 .dockview-theme-workbench .dv-groupview {
   border-radius: var(--radius-10);
   overflow: hidden;
-  background: var(--glass);
-  backdrop-filter: var(--material-panel);
   box-shadow:
     inset 0 0 0 1px var(--edge-highlight),
     0 3px 10px var(--shadow-soft);
@@ -291,10 +157,18 @@ svg {
 .dockview-theme-workbench .dv-default-tab .dv-default-tab-content {
   padding-right: var(--space-5);
 }
+.dockview-theme-workbench .dv-right-actions-container > .dv-react-part {
+  display: flex;
+  align-items: center;
+}
 .dockview-theme-workbench .header-action {
   width: 26px;
   height: 28px;
   margin-right: var(--space-3);
+  background: transparent;
+}
+.dockview-theme-workbench .header-action:is(:hover, :focus-visible) {
+  background: var(--hover);
 }
 .module-navigation,
 .inspector {
@@ -318,29 +192,6 @@ svg {
   background: var(--glass);
   padding: var(--space-1) var(--space-6);
   border-radius: var(--radius-4);
-}
-.search-field {
-  display: flex;
-  margin: 0 var(--space-13) var(--space-14);
-  height: 31px;
-  padding: 0 var(--space-9);
-  gap: var(--space-7);
-  align-items: center;
-  background: var(--surface);
-  border-radius: var(--radius-6);
-  color: var(--text-muted);
-}
-.search-field input {
-  width: 100%;
-  min-width: 0;
-  border: 0;
-  background: none;
-  color: var(--text);
-  font-size: var(--font-size-control);
-  outline-offset: 3px;
-}
-.search-field input::placeholder {
-  color: var(--text-muted);
 }
 .module-list {
   padding: 0 var(--space-8);
@@ -674,54 +525,7 @@ svg {
 .primary-button:hover {
   background: var(--accent-hover);
 }
-.help-dialog {
-  width: min(440px, 90vw);
-  padding: var(--space-24);
-  background: var(--menu-surface);
-  backdrop-filter: var(--material-popup);
-  color: var(--text);
-  border: 1px solid var(--edge-highlight);
-  border-radius: var(--radius-12);
-  box-shadow: var(--shadow-dialog);
-}
-.help-dialog::backdrop {
-  background: var(--scrim);
-}
-.dialog-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.dialog-heading h2 {
-  font-size: var(--font-size-heading);
-  font-weight: var(--font-weight-medium);
-  margin: 0;
-}
-.help-dialog > p {
-  color: var(--muted);
-  font-size: var(--font-size-control);
-  margin: var(--space-17) 0 var(--space-22);
-}
-.help-dialog dl {
-  display: grid;
-  grid-template-columns: 76px 1fr;
-  font-size: var(--font-size-control);
-  gap: var(--space-15) var(--space-10);
-  margin: 0;
-}
-.help-dialog dt {
-  color: var(--accent);
-}
-.help-dialog dd {
-  margin: 0;
-  color: var(--text-muted);
-}
 @media (max-width: 1000px) {
-  .toolbar-hint,
-  .workspace-label,
-  .status-hint {
-    display: none !important;
-  }
   .app-header {
     gap: var(--space-10);
   }
@@ -735,22 +539,8 @@ svg {
   }
 }
 
-@media (prefers-reduced-transparency: reduce) {
-  .workbench {
-    background: var(--base);
-  }
-  .dockview-theme-workbench .dv-groupview,
-  .dropdown-menu,
-  .help-dialog {
-    background: var(--solid-surface);
-    backdrop-filter: none;
-  }
-}
 @media (forced-colors: active) {
-  .workbench,
-  .dockview-theme-workbench .dv-groupview,
-  .dropdown-menu,
-  .help-dialog {
+  .workbench {
     background: Canvas;
     color: CanvasText;
     backdrop-filter: none;
@@ -767,13 +557,73 @@ input:disabled {
   color: var(--text-muted);
   background: var(--control);
 }
-@supports not (backdrop-filter: blur(1px)) {
-  .workbench {
-    background: var(--base);
-  }
-  .dockview-theme-workbench .dv-groupview,
-  .dropdown-menu,
-  .help-dialog {
-    background: var(--solid-surface);
-  }
+
+/* Fluent samples: appearance comes from existing tokens, interaction from Fluent UI. */
+.component-theme[data-surface="workspace"] {
+  height: 100%;
+}
+.workbench-search.fui-Input {
+  margin: 0 var(--space-13) var(--space-14);
+  min-width: 0;
+  background: var(--control);
+}
+.workbench-menu.fui-MenuPopover {
+  min-width: 200px;
+}
+.component-menu-row.fui-MenuSplitGroup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 32px 32px;
+}
+.component-menu-columns {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 7em;
+  align-items: center;
+  gap: 8px;
+}
+.component-menu-columns > :first-child {
+  display: grid;
+  place-items: center;
+}
+.component-menu-columns small {
+  color: var(--text-secondary);
+  font-size: var(--font-size-caption);
+}
+.component-menu-row > :not(:first-child) {
+  justify-content: center;
+}
+.workbench-dialog.fui-DialogSurface {
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: var(--space-24);
+  border-radius: var(--radius-12);
+  box-shadow: var(--shadow-dialog);
+}
+.workbench-dialog .fui-DialogTitle {
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-medium);
+}
+.workbench-dialog p {
+  color: var(--text-secondary);
+  margin: var(--space-12) 0 var(--space-20);
+}
+
+.layout-content.fui-DialogContent {
+  display: grid;
+  gap: var(--space-16);
+}
+.layout-create,
+.layout-actions {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+.layout-create .fui-Field {
+  flex: 1;
+  min-width: 140px;
+}
+.layout-restore {
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--stroke);
 }

@@ -1,0 +1,120 @@
+body {
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+.sample-shell {
+  min-height: 100vh;
+}
+.sample-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-18) var(--space-24);
+  border-bottom: 1px solid var(--stroke);
+  background: transparent;
+}
+.sample-header > button {
+  margin-left: auto;
+}
+.sample-symbol {
+  color: var(--accent);
+  display: flex;
+}
+.sample-header h1 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-medium);
+}
+.sample-status {
+  color: var(--text-muted);
+  font-size: var(--font-size-caption);
+}
+.sample-content {
+  padding: var(--space-24);
+  max-width: 680px;
+  margin: auto;
+}
+.sample-content h2 {
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-medium);
+  margin: 0;
+}
+.sample-description,
+.sample-hint {
+  color: var(--text-secondary);
+  font-size: var(--font-size-control);
+  line-height: var(--line-height-hint);
+}
+.sample-description {
+  margin: var(--space-8) 0 var(--space-24);
+}
+.sample-fields {
+  display: grid;
+  gap: var(--space-18);
+  padding: var(--space-18);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-10);
+  background: var(--glass);
+  box-shadow: var(--shadow-panel);
+}
+.sample-counter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--stroke);
+  padding-top: var(--space-16);
+}
+.sample-counter > div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+.sample-counter output {
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-medium);
+}
+.sample-error:empty {
+  display: none;
+}
+.sample-error {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.sample-hint {
+  margin: var(--space-18) 0 0;
+}
+.sample-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-24);
+  border-top: 1px solid var(--stroke);
+  color: var(--text-muted);
+  font-size: var(--font-size-caption);
+}
+.sample-details {
+  padding: var(--space-12) var(--space-24);
+  color: var(--text-muted);
+  font-size: var(--font-size-caption);
+}
+.sample-details summary {
+  cursor: pointer;
+}
+#session {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 400px) {
+  .sample-header,
+  .sample-content {
+    padding: var(--space-16);
+  }
+  .sample-header {
+    flex-wrap: wrap;
+  }
+}
+.sample-fields .fui-Dropdown {
+  min-width: 0;
+}

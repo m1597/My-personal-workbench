@@ -1,0 +1,551 @@
+import { Dropdown, Option } from '../../src/renderer/src/app/SharedDropdown'
+import { SettingsShell } from '../../src/renderer/src/app/ComponentSettings'
+import { ConnectionSettings } from '../../src/renderer/src/app/ConnectionSettings'
+import { ShortcutRecorder } from '../../src/renderer/src/app/ShortcutRecorder'
+import { MusicMcpSettings } from './MusicMcpSettings'
+import { useEffect, useState } from 'react'
+import { Button, Checkbox, Field } from '@fluentui/react-components'
+import { ModelSettings, type ModelInfo } from './ModelSettings'
+import { LibraryCleanup } from './LibraryCleanup'
+import { LibraryTools } from './LibraryTools'
+import type { ImportJob } from './LibraryPane'
+import { AudioLines, Download, Keyboard, Library, Plug, Sparkles } from 'lucide-react'
+import { MusicSourcesSettings } from './MusicSourcesSettings'
+import { PlayerOptionsPane } from './PlayerOptionsPane'
+import './settings.css'
+
+type SortInfo = {
+  enabled: boolean
+  root: string
+  pending: { id: string; title: string; reason: string }[]
+}
+declare global {
+  interface MusicFavoriteSortAPI {
+    favoriteSortInfo(): Promise<SortInfo>
+    setFavoriteSort(enabled: boolean): Promise<void>
+    chooseFavoriteSortDirectory(id?: string): Promise<void>
+  }
+}
+function FavoriteSortSettings() {
+  const [info, setInfo] = useState<SortInfo>()
+  const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+  useEffect(() => {
+    let mounted = true
+    window.music
+      .favoriteSortInfo()
+      .then((result) => {
+        if (mounted) setInfo(result)
+      })
+      .catch(() => {
+        if (mounted) setMessage('无法读取归类设置')
+      })
+    return () => {
+      mounted = false
+    }
+  }, [])
+  async function run(action: () => Promise<void>) {
+    setBusy(true)
+    setMessage('')
+    try {
+      await action()
+      setInfo(await window.music.favoriteSortInfo())
+    } catch (e) {
+      setMessage(String(e).split('Error: ').pop() || '归类未完成')
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <div className="favorite-sort-settings">
+      <Checkbox
+        label="收藏推荐歌曲后自动归类"
+        disabled={busy || !info}
+        checked={info?.enabled ?? false}
+        onChange={(_, d) => void run(() => window.music.setFavoriteSort(d.checked === true))}
+      />
+      {info?.enabled && (
+        <>
+          <div className="settings-directory">
+            <div>
+              <strong>收藏分类根目录</strong>
+              <span>{info.root || '未选择'}</span>
+            </div>
+            <Button
+              disabled={busy}
+              size="small"
+              onClick={() => void run(() => window.music.chooseFavoriteSortDirectory())}
+            >
+              选择分类根目录
+            </Button>
+          </div>
+          <p>推荐只列出候选。点击「下载所选」后保存到推荐下载目录，换一批会保留已下载文件。</p>
+        </>
+      )}
+      {info?.pending.map((row) => (
+        <div key={row.id} className="settings-directory">
+          <div>
+            <strong>{row.title}</strong>
+            <span>{row.reason}</span>
+          </div>
+          <Button
+            disabled={busy}
+            size="small"
+            aria-label={'为' + row.title + '选择文件夹'}
+            onClick={() => void run(() => window.music.chooseFavoriteSortDirectory(row.id))}
+          >
+            选择文件夹
+          </Button>
+        </div>
+      ))}
+      {message && <small role="alert">{message}</small>}
+    </div>
+  )
+}
+
+const categories = [
+  { id: 'library', name: '本地曲库', icon: Library },
+  { id: 'sources', name: '音乐源', icon: AudioLines },
+  { id: 'mcp', name: 'MCP', icon: Plug },
+  { id: 'downloads', name: '下载', icon: Download },
+  { id: 'model', name: '模型与推荐', icon: Sparkles },
+  { id: 'lyrics', name: '歌词', icon: AudioLines },
+  { id: 'playback', name: '播放', icon: AudioLines },
+  { id: 'keys', name: '快捷键', icon: Keyboard },
+  { id: 'plugins', name: '插件', icon: Plug },
+] as const
+export type SettingsCategory = (typeof categories)[number]['id']
+export function isSettingsCategory(value: unknown): value is SettingsCategory {
+  return categories.some(({ id }) => id === value)
+}
+
+export type TasteStatus = {
+  exclusions?: { kind: 'folder' | 'playlist'; id: string; name: string }[]
+  consented: boolean
+  status: string
+  updatedAt: string
+  pending: number
+  error: string
+}
+export type TransportAction = 'toggle' | 'previous' | 'next' | 'volumeUp' | 'volumeDown'
+export type PlayerOptions = {
+  lyricSize: string
+  lyricLayout: string
+  lyricLanguage: string
+  lrcSave: string
+  lrcLanguage: string
+  startup: string
+  unplug: string
+  sink: string
+}
+export type MusicPreferences = PlayerOptions & {
+  requestWeight: number
+  previewQuality: string
+  shortage: string
+  edition: string
+  cover: string
+  instrumental: string
+  volume: number
+  muted: boolean
+  manualDir: string
+  recommendDir: string
+  quality: string
+  appKeys: boolean
+  globalKeys: boolean
+  mediaKeys: boolean
+  appShortcuts: Record<TransportAction, string>
+  shortcuts: Record<TransportAction, string>
+  shortcutFailures: string[]
+}
+const actions = {
+  toggle: '播放 / 暂停',
+  previous: '上一首',
+  next: '下一首',
+  volumeUp: '提高音量',
+  volumeDown: '降低音量',
+} as const
+const qualities = ['128k', '192k', '320k', 'flac', 'flac24bit', 'hires']
+
+export function MusicSettings({
+  plugins,
+  category,
+  selectCategory,
+  onBack,
+  script,
+  prefs,
+  models,
+  job,
+  refresh,
+}: {
+  onBack: () => void
+  plugins: React.ReactNode
+  script: string
+  category: SettingsCategory
+  selectCategory: (category: SettingsCategory) => void
+  prefs: MusicPreferences
+  models: ModelInfo
+  job: ImportJob
+  refresh: () => Promise<void>
+}) {
+  const [editing, setEditing] = useState(false)
+  const [feedback, setFeedback] = useState<{ category: SettingsCategory; text: string }>()
+  const [busy, setBusy] = useState(false)
+  const [taste, setTaste] = useState<Awaited<ReturnType<typeof window.music.getTasteStatus>>>()
+  useEffect(() => {
+    if (category !== 'model') return
+    let alive = true
+    void window.music
+      .getTasteStatus()
+      .then((info) => {
+        if (alive) setTaste(info)
+      })
+      .catch((e) => {
+        if (alive) setFeedback({ category, text: String(e) })
+      })
+    return () => {
+      alive = false
+    }
+  }, [category])
+  useEffect(() => {
+    if (category !== 'model' || !taste?.consented) return
+    let mounted = true
+    const timer = setInterval(() => {
+      void window.music
+        .getTasteStatus()
+        .then((info) => {
+          if (mounted) setTaste(info)
+        })
+        .catch(() => {})
+    }, 2500)
+    return () => {
+      mounted = false
+      clearInterval(timer)
+    }
+  }, [category, taste?.consented])
+  function preference(
+    key: 'previewQuality' | 'shortage' | 'edition' | 'cover' | 'instrumental',
+    label: string,
+    options: Record<string, string>,
+  ) {
+    const value = prefs[key] || Object.keys(options)[0]
+    return (
+      <Field label={label}>
+        <Dropdown
+          value={options[value]}
+          selectedOptions={[value]}
+          onOptionSelect={(_, d) => {
+            const selected = d.optionValue
+            if (selected) void update(() => window.music.setListeningPreference(key, selected))
+          }}
+        >
+          {Object.entries(options).map(([id, name]) => (
+            <Option key={id} value={id}>
+              {name}
+            </Option>
+          ))}
+        </Dropdown>
+      </Field>
+    )
+  }
+  async function update(action: () => Promise<unknown>, message = '已保存') {
+    setBusy(true)
+    setFeedback(undefined)
+    try {
+      await action()
+      await refresh()
+      setFeedback({ category, text: message })
+      return true
+    } catch (e) {
+      setFeedback({ category, text: String(e).split('Error: ').pop() || '操作失败' })
+      return false
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <SettingsShell
+      title="音乐设置"
+      categories={categories}
+      active={category}
+      onBack={onBack}
+      onSelect={(id) => {
+        selectCategory(id)
+        setFeedback(undefined)
+      }}
+    >
+      <section
+        className="music-settings"
+        aria-label={categories.find((item) => item.id === category)?.name}
+        tabIndex={-1}
+      >
+        {category === 'plugins' && plugins}
+        {category === 'library' && (
+          <section>
+            <h2>本地曲库</h2>
+            <div className="settings-buttons">
+              <Button
+                disabled={job.running || busy}
+                onClick={() => void update(() => window.music.importLocal('files'), '')}
+              >
+                添加文件
+              </Button>
+              <Button
+                disabled={job.running || busy}
+                data-guide-anchor="import"
+                onClick={() => void update(() => window.music.importLocal('folder'), '')}
+              >
+                添加文件夹
+              </Button>
+            </div>
+            {job.started && (
+              <div className="settings-buttons">
+                <span>
+                  {job.running ? '正在导入' : job.cancelled ? '导入已取消' : '导入完成'} · 新增{' '}
+                  {job.added} · 跳过 {job.duplicates} · 失败 {job.failed}
+                </span>
+                {job.running && (
+                  <Button
+                    size="small"
+                    onClick={() => void update(() => window.music.cancelImport(), '')}
+                  >
+                    取消导入
+                  </Button>
+                )}
+              </div>
+            )}
+          </section>
+        )}
+        {category === 'library' && <LibraryCleanup refresh={refresh} />}
+        {category === 'library' && <LibraryTools refresh={refresh} />}
+        {category === 'sources' && <MusicSourcesSettings />}
+        {category === 'mcp' && <MusicMcpSettings script={script} />}
+        {(category === 'lyrics' || category === 'playback') && (
+          <PlayerOptionsPane
+            category={category}
+            prefs={prefs}
+            change={(key, value) => update(() => window.music.setPlayerOption(key, value), '')}
+          />
+        )}
+        {category === 'downloads' && (
+          <section>
+            <h2>下载</h2>
+            <FavoriteSortSettings />
+            {preference('previewQuality', '试听音质', {
+              fast: '快速试听（最低可用音质）',
+              ...Object.fromEntries(qualities.map((q) => [q, q])),
+            })}
+            <Field label="下载音质">
+              <Dropdown
+                value={prefs.quality}
+                selectedOptions={[prefs.quality]}
+                onOptionSelect={(_, d) => {
+                  const value = d.optionValue
+                  if (value) void update(() => window.music.setMusicQuality(value))
+                }}
+              >
+                {qualities.map((q) => (
+                  <Option key={q} value={q}>
+                    {q}
+                  </Option>
+                ))}
+              </Dropdown>
+            </Field>
+            <Checkbox
+              label="同时保存同名 LRC 歌词文件"
+              checked={prefs.lrcSave === 'on'}
+              onChange={(_, d) =>
+                void update(() => window.music.setPlayerOption('lrcSave', d.checked ? 'on' : 'off'))
+              }
+            />
+            <Checkbox
+              label="有译文时同时保存译文"
+              disabled={prefs.lrcSave !== 'on'}
+              checked={prefs.lrcLanguage === 'bilingual'}
+              onChange={(_, d) =>
+                void update(() =>
+                  window.music.setPlayerOption('lrcLanguage', d.checked ? 'bilingual' : 'original'),
+                )
+              }
+            />
+            {(['manual', 'recommend'] as const).map((kind) => {
+              const title = kind === 'manual' ? '手动下载目录' : '推荐下载目录'
+              const dir = kind === 'manual' ? prefs.manualDir : prefs.recommendDir
+              return (
+                <div className="settings-directory" key={kind}>
+                  <div>
+                    <strong>{title}</strong>
+                    <span title={dir}>{dir || '未选择'}</span>
+                  </div>
+                  <Button
+                    size="small"
+                    disabled={busy}
+                    aria-label={'选择' + title}
+                    onClick={() => void update(() => window.music.chooseMusicDirectory(kind), '')}
+                  >
+                    选择目录
+                  </Button>
+                </div>
+              )
+            })}
+          </section>
+        )}
+        {category === 'model' && (
+          <section>
+            <h2>模型与推荐</h2>
+            {preference('shortage', '直接相关歌曲不足时', {
+              ask: '保留已有歌曲并询问',
+              similar: '自动补充相近歌曲',
+            })}
+            {preference('edition', '录音版本', {
+              any: '都可以',
+              studio: '优先录音室',
+              live: '优先现场',
+            })}
+            {preference('cover', '翻唱', {
+              any: '都可以',
+              prefer: '优先翻唱',
+              avoid: '尽量避开翻唱',
+            })}
+            {preference('instrumental', '伴奏', {
+              requested: '仅在明确要求时推荐',
+              any: '都可以',
+              prefer: '优先伴奏',
+            })}
+            {!editing && <ConnectionSettings />}
+            <div className="settings-buttons">
+              <span>
+                {models.subscription
+                  ? 'ChatGPT 订阅'
+                  : models.providers.find((p) => p.id === models.active)?.label}
+              </span>
+              <Button size="small" aria-expanded={editing} onClick={() => setEditing(!editing)}>
+                {models.subscription ? '单独配置 API Key' : '模型设置'}
+              </Button>
+            </div>
+            {editing && (
+              <ModelSettings
+                info={models}
+                close={() => setEditing(false)}
+                save={async (...args) => {
+                  await window.music.configureModel(...args)
+                  await refresh()
+                }}
+              />
+            )}
+            <Checkbox
+              label="允许使用曲库摘要生成推荐偏好"
+              checked={taste?.consented ?? false}
+              disabled={!taste || busy}
+              onChange={(_, d) =>
+                void update(async () => {
+                  await window.music.setTasteConsent(d.checked === true)
+                  setTaste(await window.music.getTasteStatus())
+                }, '')
+              }
+            />
+            <p>
+              同意后可向模型发送歌名、艺人、专辑和收藏等偏好信号。推荐时会带上本次勾选的文件夹和歌单显示名称。关闭后停止发送。
+            </p>
+            {taste?.status && (
+              <span>
+                {taste.status}
+                {taste.updatedAt ? ' · ' + new Date(taste.updatedAt).toLocaleString() : ''}
+                {taste.error ? ' · ' + taste.error : ''}
+              </span>
+            )}
+          </section>
+        )}
+        {category === 'keys' && (
+          <section>
+            <h2>快捷键</h2>
+            <Checkbox
+              label="启用应用内快捷键"
+              id="music-keys-app"
+              checked={prefs.appKeys}
+              onChange={(_, d) =>
+                void update(() => window.music.setShortcutEnabled('app', !!d.checked))
+              }
+            />
+            {Object.entries(actions).map(([id]) => {
+              const action = id as TransportAction
+              return (
+                <ShortcutRecorder
+                  local
+                  key={action + prefs.appShortcuts[action]}
+                  label={'应用内' + actions[action]}
+                  defaultValue={
+                    {
+                      toggle: 'Space',
+                      previous: 'Left',
+                      next: 'Right',
+                      volumeUp: 'Up',
+                      volumeDown: 'Down',
+                    }[action]
+                  }
+                  saved={prefs.appShortcuts[action]}
+                  change={(key) => update(() => window.music.setMusicShortcut(action, key, 'app'))}
+                />
+              )
+            })}
+            <Button onClick={() => void update(() => window.music.resetMusicShortcuts('app'))}>
+              恢复应用内默认快捷键
+            </Button>
+            <Checkbox
+              label="启用全局快捷键"
+              id="music-keys-global"
+              checked={prefs.globalKeys}
+              onChange={(_, d) =>
+                void update(() => window.music.setShortcutEnabled('global', !!d.checked))
+              }
+            />
+            <Checkbox
+              label="启用键盘媒体键"
+              disabled={!prefs.globalKeys}
+              checked={prefs.mediaKeys}
+              onChange={(_, d) =>
+                void update(() => window.music.setMusicMediaKeys(d.checked === true))
+              }
+            />
+            <p>点击输入框后按组合键或功能键，再点击保存。Esc 取消录制，退格键清空绑定。</p>
+            {Object.entries(actions).map(([id]) => {
+              const action = id as TransportAction
+              return (
+                <ShortcutRecorder
+                  key={action + prefs.shortcuts[action]}
+                  label={actions[action]}
+                  defaultValue={
+                    {
+                      toggle: 'MediaPlayPause',
+                      previous: 'Ctrl+Alt+Left',
+                      next: 'Ctrl+Alt+Right',
+                      volumeUp: 'Ctrl+Alt+Up',
+                      volumeDown: 'Ctrl+Alt+Down',
+                    }[action]
+                  }
+                  saved={prefs.shortcuts[action]}
+                  change={(key) => update(() => window.music.setMusicShortcut(action, key))}
+                />
+              )
+            })}
+            <Button onClick={() => void update(() => window.music.resetMusicShortcuts('global'))}>
+              恢复全局默认快捷键
+            </Button>
+            <Button onClick={() => void update(() => window.music.resetMusicShortcuts('all'))}>
+              恢复全部 Music 默认快捷键
+            </Button>
+            {prefs.shortcutFailures.length > 0 && (
+              <span role="alert">
+                系统未允许注册或快捷键已被占用：{prefs.shortcutFailures.join('、')}
+              </span>
+            )}
+          </section>
+        )}
+        {feedback?.category === category && feedback.text && (
+          <div className="settings-message" role="status">
+            {feedback.text}
+          </div>
+        )}
+      </section>
+    </SettingsShell>
+  )
+}

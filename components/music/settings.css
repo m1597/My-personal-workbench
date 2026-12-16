@@ -1,0 +1,103 @@
+.music-settings .fui-Checkbox:has(#music-keys-app:focus, #music-keys-global:focus) {
+  outline: 2px solid var(--colorBrandStroke1);
+  outline-offset: -2px;
+}
+.music-settings:focus {
+  outline: none;
+}
+.music-settings {
+  width: 100%;
+  min-width: 0;
+}
+.music-settings section {
+  display: grid;
+  gap: var(--space-10);
+  padding-block: var(--space-16);
+}
+.music-settings .music-library-tools > section {
+  margin: 0;
+  padding-block: var(--space-6);
+}
+.music-settings .music-library-tools > section > h3 {
+  margin: 0;
+}
+.music-settings section:first-child {
+  padding-top: 0;
+}
+.music-settings p,
+.settings-directory span {
+  color: var(--text-secondary);
+}
+.music-settings p {
+  line-height: 1.6;
+}
+.settings-buttons,
+.settings-directory,
+.settings-shortcut {
+  display: flex;
+  gap: var(--space-8);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.settings-shortcut {
+  align-items: end;
+}
+.settings-directory {
+  justify-content: space-between;
+}
+.settings-directory > div {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-4);
+}
+.settings-directory span {
+  overflow-wrap: anywhere;
+}
+.music-settings .fui-Dropdown {
+  max-width: 250px;
+  min-width: 120px;
+}
+.settings-message {
+  position: sticky;
+  bottom: 0;
+  padding: var(--space-8);
+  background: var(--base);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-6);
+}
+
+.music-source-settings fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-12);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-6);
+}
+.source-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  margin-bottom: var(--space-12);
+}
+.desktop-lyric-preview {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--stroke);
+  padding: var(--space-12);
+  border-radius: var(--radius-6);
+  background: var(--control);
+  color: var(--text);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.music-shell.music-settings-open[data-surface] {
+  display: block;
+}
+.music-settings-open
+  > :is(.music-header, .music-navigation, .music-scroll, .music-player, .playlist-undo) {
+  display: none;
+}
+.music-settings-page {
+  height: 100%;
+  min-height: 0;
+}

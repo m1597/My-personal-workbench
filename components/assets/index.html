@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+    <title>Assets 素材库</title>
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="editorWindow.css">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="app.js"></script>
+  </head>
+  <body class="editor-window">
+    <header class="editor-caption">
+      <h1><i data-icon="library"></i>素材库</h1>
+    </header>
+    <div class="editor-surface welcome">
+      <nav aria-label="素材库">
+        <button type="button" id="all" aria-label="全部素材"><i data-icon="grid"></i>全部素材<small></small></button>
+        <button type="button" id="favorite"><i data-icon="heart"></i>我的收藏</button>
+        <button type="button" id="untagged"><i data-icon="tag"></i>未标注</button>
+        <h2>文件夹</h2>
+        <div id="folders"></div>
+        <button type="button" id="add"><i data-icon="plus"></i>添加文件夹</button>
+      </nav>
+      <main>
+        <div class="toolbar">
+          <fieldset id="types" aria-label="素材类型"></fieldset>
+          <div class="view-actions">
+            <button type="button" id="sort" aria-label="排序" title="排序" aria-haspopup="menu" aria-expanded="false" aria-controls="orders"><i data-icon="sort"></i><span>文件名</span><i data-icon="down"></i></button>
+            <div id="orders" role="menu" aria-label="素材排序" hidden></div>
+            <button type="button" id="tiles" aria-label="网格视图" title="网格视图" aria-pressed="true"><i data-icon="grid"></i></button>
+            <button type="button" id="rows" aria-label="列表视图" title="列表视图" aria-pressed="false"><i data-icon="rows"></i></button>
+          </div>
+        </div>
+        <header>
+          <label class="search"><i data-icon="search"></i>
+            <input type="search" aria-label="搜索文件名或标签" placeholder="搜索文件名或标签" maxlength="200" aria-keyshortcuts="Control+F"><kbd>Ctrl F</kbd>
+          </label>
+          <button type="button" id="refresh" aria-label="刷新文件夹" title="刷新文件夹"><i data-icon="refresh"></i></button>
+          <button type="button" id="unlink" aria-label="移出素材库" title="移出素材库" hidden><i data-icon="unlink"></i></button>
+        </header>
+        <div id="conditions"></div>
+        <div id="offline" hidden><span></span><button type="button">重新连接</button></div>
+        <div id="notice" role="alert" hidden><span></span><button type="button" aria-label="关闭提示"><i data-icon="close"></i></button></div>
+        <div id="progress" role="status"></div>
+        <section class="grid" aria-label="素材列表"></section>
+        <section id="empty" hidden>
+          <svg viewBox="0 0 144 106" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+              <path fill="var(--accent-soft)" d="M18 82V29Q18 23 24 23H53L63 32H119Q125 32 125 38V82Z"/>
+              <g transform="rotate(10 90 42)">
+                <rect x="48" y="13" width="66" height="58" rx="5" fill="var(--solid-surface)"/>
+                <circle cx="96" cy="27" r="4" fill="currentColor"/>
+                <path d="M49 49 68 30 86 48 94 40 114 59" fill="var(--accent-soft)"/>
+              </g>
+              <path fill="var(--accent-preview)" d="M19 86 11 50Q10 44 16 44H54L64 52H128Q134 52 132 58L124 87Q123 92 117 92H26Q20 92 19 86Z"/>
+              <path d="M64 70H80M72 62V78" stroke-linecap="round" stroke-width="2.4"/>
+            </g>
+          </svg>
+          <i data-icon="search"></i>
+          <h2>添加素材文件夹</h2><p></p><button type="button"></button>
+        </section>
+        <footer>
+          <span id="title"></span><span id="count"></span>
+          <button type="button" id="prev" aria-label="上一页"><i data-icon="prev"></i></button>
+          <span id="page"></span>
+          <button type="button" id="next" aria-label="下一页"><i data-icon="next"></i></button>
+        </footer>
+      </main>
+      <aside hidden aria-label="素材详情"></aside>
+    </div>
+    <dialog aria-labelledby="unlink-title">
+      <h2 id="unlink-title">将文件夹移出素材库？</h2>
+      <p id="location"></p>
+      <p>此文件夹的索引、标签、收藏和评分将被清除。硬盘上的原文件会保留。</p>
+      <div>
+        <button type="button" id="cancel">取消</button>
+        <button type="button" id="confirm">确认移出</button>
+      </div>
+    </dialog>
+  </body>
+</html>

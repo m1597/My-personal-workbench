@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "FitBay Music",
+    "slug": "fitbay-music",
+    "version": "0.1.2",
+    "scheme": "fitbaymusic",
+    "icon": "./fitbay.png",
+    "platforms": ["ios", "android"],
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#202227",
+    "ios": {
+      "bundleIdentifier": "app.fitbay.music",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "连接你选择的 FitBay 电脑，接收歌单和离线音乐。",
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true }
+      }
+    },
+    "android": {
+      "package": "app.fitbay.music",
+      "versionCode": 3,
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundRecording": false,
+          "enableBackgroundPlayback": true
+        }
+      ],
+      "expo-sqlite",
+      "./plugins/withMusicLan.cjs"
+    ]
+  }
+}

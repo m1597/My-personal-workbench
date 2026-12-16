@@ -40,6 +40,7 @@ coverage/
 # 本地日志和临时文件
 *.log
 /tmp/
+/.superpowers/
 /temp/
 *.tmp
 *.swp

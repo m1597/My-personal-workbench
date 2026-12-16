@@ -1,0 +1,78 @@
+@media (min-width: 741px) {
+  .music-navigation .music-view-actions > .lan-trigger.fui-Button {
+    width: auto;
+    padding-inline: var(--space-8);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 740px) {
+  .lan-share-label {
+    display: none;
+  }
+}
+.lan-share.fui-DialogSurface {
+  width: min(420px, calc(100vw - 16px));
+  max-width: none;
+  max-height: calc(100dvh - 16px);
+  padding: clamp(10px, 4vw, 20px);
+  color: var(--text);
+  overflow: auto;
+}
+.lan-share .lan-share-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-body);
+}
+.lan-share p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.lan-share .fui-Dropdown,
+.lan-share .fui-Dropdown__button,
+.lan-share textarea {
+  width: 100%;
+  min-width: 0;
+}
+.lan-share textarea {
+  box-sizing: border-box;
+  background: var(--control);
+  color: var(--text);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-6);
+  font-size: var(--font-size-caption);
+  resize: vertical;
+  user-select: text;
+}
+.lan-share canvas {
+  justify-self: center;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.lan-share summary {
+  cursor: pointer;
+}
+.lan-share :is(summary, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.lan-code {
+  display: block;
+  color: var(--accent);
+  text-align: center;
+  font-size: var(--font-size-title);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.15em;
+}
+.lan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  justify-content: flex-end;
+}
+.lan-actions .fui-Button {
+  min-width: 0;
+  white-space: normal;
+}

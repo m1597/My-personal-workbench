@@ -6,7 +6,13 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!package-lock.json", "!docs/images"]
+    "includes": [
+      "**",
+      "!package-lock.json",
+      "!!examples/component-host/archify",
+      "!docs/images",
+      "!!.agents/skills"
+    ]
   },
   "formatter": {
     "enabled": true,

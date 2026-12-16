@@ -1,0 +1,83 @@
+/* A document supplies the native backdrop or its fallback. Embedded views reveal their host. */
+:root {
+  background: var(--base);
+}
+:root[data-backdrop="acrylic"],
+:root:has(.component-theme[data-surface="embedded"]) {
+  background: transparent;
+}
+.component-theme.fui-FluentProvider {
+  background: transparent;
+  font-family: var(--font-ui);
+  color: var(--text);
+}
+.component-theme[data-surface="window"],
+.dockview-theme-workbench .dv-groupview {
+  background: var(--panel-surface);
+  backdrop-filter: var(--panel-filter);
+}
+.component-popup:is(.fui-MenuPopover, .fui-PopoverSurface, .fui-DialogSurface, .fui-Listbox) {
+  background: var(--menu-surface);
+  backdrop-filter: var(--material-popup);
+  border: 1px solid var(--edge-highlight);
+  border-radius: var(--radius-9);
+  box-shadow: var(--shadow-menu);
+}
+/* Each renderer composites the same cool tint over the surface beneath it. */
+@media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+  :root[data-workbench-size],
+  :root:has(.component-theme[data-surface="embedded"]) {
+    --material-popup: blur(calc(var(--material-frost, 1) * 18px));
+    --menu-surface: color-mix(
+      in srgb,
+      var(--workbench-popup-tint) calc(42% + var(--material-opacity, 0) * 55%),
+      transparent
+    );
+    --choice-surface: color-mix(
+      in srgb,
+      var(--workbench-popup-tint) calc(98% + var(--material-opacity, 0) * 2%),
+      transparent
+    );
+  }
+  .component-popup.fui-Listbox {
+    background: var(--choice-surface, var(--menu-surface));
+    color: var(--text);
+  }
+}
+.component-popup .fui-Option:hover {
+  background-color: var(--hover);
+}
+.component-popup .fui-Option[aria-selected="true"] {
+  background-color: var(--accent-soft);
+}
+.component-popup .fui-Option[data-activedescendant-focusvisible]::after {
+  border-color: var(--accent);
+}
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --shell-surface: var(--base);
+    --panel-surface: var(--solid-surface);
+  }
+  .component-popup:is(.fui-MenuPopover, .fui-PopoverSurface, .fui-DialogSurface, .fui-Listbox) {
+    background: var(--solid-surface);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .component-popup:is(.fui-MenuPopover, .fui-PopoverSurface, .fui-DialogSurface, .fui-Listbox) {
+    background: var(--solid-surface);
+    backdrop-filter: none;
+  }
+}
+@media (forced-colors: active) {
+  .component-popup:is(.fui-MenuPopover, .fui-PopoverSurface, .fui-DialogSurface, .fui-Listbox) {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    backdrop-filter: none;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--stroke-strong) transparent;
+}

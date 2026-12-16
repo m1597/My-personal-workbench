@@ -1,0 +1,226 @@
+.music-help-dialog {
+  box-sizing: border-box;
+  margin: auto;
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  padding: 0 16px 14px;
+  color: var(--text);
+  background: var(--solid-surface);
+  border: 1px solid var(--stroke-strong);
+  border-radius: var(--radius-12);
+  box-shadow: var(--shadow-menu);
+}
+.music-help-dialog::backdrop {
+  background: rgb(0 0 0 / 32%);
+}
+.music-help-dialog header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 10px;
+}
+.music-help-dialog header > button {
+  flex: 0 0 28px;
+  min-width: 28px;
+  width: 28px;
+  padding-inline: 0;
+}
+.music-help-dialog h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex: 1;
+  margin: 0;
+  font-size: var(--font-size-heading);
+}
+.music-help-topics {
+  display: grid;
+  gap: 2px;
+}
+.music-help-topics > button {
+  justify-content: space-between;
+  text-align: start;
+  padding: 8px;
+}
+.music-help-dialog ol {
+  padding-inline-start: 24px;
+  margin: 4px 0;
+  line-height: 1.65;
+}
+.music-help-dialog li + li {
+  margin-top: 8px;
+}
+.music-settings-page {
+  position: relative;
+}
+.music-settings-help {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 6px;
+  inset-inline-end: 10px;
+}
+.music-settings-page .fitbay-settings-shell > header {
+  padding-inline-end: 48px;
+}
+.music-mcp-connection :is(h3, p, ul) {
+  margin-block: 0;
+}
+.music-mcp-connection ul {
+  padding-inline-start: var(--space-20);
+  line-height: 1.7;
+}
+.music-mcp-connection code {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+@container (max-width: 520px) {
+  .music-tabs .fui-Tab {
+    padding-inline: 5px;
+  }
+}
+
+.music-guide-trigger {
+  position: relative;
+  display: inline-flex;
+}
+.music-navigation .music-tabs {
+  padding-inline: clamp(4px, 1vw, 12px);
+}
+.music-view-actions > .fui-Button,
+.music-view-actions .music-guide-trigger > .fui-Button {
+  min-width: 30px;
+  width: 30px;
+  padding-inline: 0;
+}
+
+.music-shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+.music-shell .music-navigation > .music-tabs[role="tablist"] {
+  flex: 1;
+  justify-content: flex-start;
+  gap: 2px;
+}
+.music-navigation .music-tabs .fui-Tab {
+  flex: none;
+  min-width: 0;
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+.music-navigation .music-tabs .fui-Tab:is(:hover, :active) {
+  background: transparent;
+}
+.music-navigation .music-tabs .fui-Tab::before,
+.music-navigation .music-tabs .fui-Tab::after {
+  display: none !important;
+}
+.music-navigation .music-tabs .fui-Tab[aria-selected="true"]::after {
+  content: "";
+  display: block !important;
+  position: absolute;
+  inset: auto auto 0 50%;
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: translateX(-50%);
+}
+.music-navigation .music-tabs .fui-Tab[aria-selected="false"]:hover {
+  color: var(--text);
+}
+.music-navigation .music-view-actions {
+  padding-inline-end: 8px;
+}
+/* The docked full view sits inside the workbench's 12px content inset. */
+.music-bar-only[data-surface="embedded"] .music-player {
+  padding-inline-end: 20px;
+}
+.music-view-actions > .music-collapse {
+  flex: none;
+  min-width: 28px;
+  width: 28px;
+}
+.music-bar-only .music-expand {
+  margin-inline-start: auto;
+}
+@media (min-width: 541px) {
+  .music-bar-only .music-expand {
+    margin-inline-end: 30px;
+  }
+}
+@media (max-width: 540px) {
+  .music-navigation {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .music-navigation .music-tabs .fui-Tab {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 315px) {
+  .music-navigation .music-tabs {
+    padding-inline: 2px;
+  }
+  .music-navigation .music-tabs .fui-Tab {
+    padding-inline: 3px;
+  }
+}
+
+@media (max-width: 270px) {
+  .music-navigation {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .music-shell .music-navigation > .music-tabs[role="tablist"] {
+    flex: 1 0 100%;
+    gap: 0;
+    padding-inline: 2px;
+    flex-wrap: wrap;
+  }
+  .music-navigation .music-tabs .fui-Tab {
+    font-size: var(--font-size-caption);
+    padding-inline: 2px;
+  }
+  .music-navigation .music-view-actions {
+    max-width: 100%;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    padding-inline: 0;
+  }
+}
+@media (max-width: 240px) {
+  .music-help-dialog {
+    width: calc(100vw - 4px);
+    max-width: calc(100vw - 4px);
+    padding-inline: 4px;
+  }
+  .music-help-dialog header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: 4px;
+  }
+  .music-help-dialog header > button:last-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .music-help-dialog h2 {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .music-help-topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .music-help-topics > button {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding-inline: 2px;
+  }
+  .music-help-topics .fui-Button__icon {
+    display: none;
+  }
+}
