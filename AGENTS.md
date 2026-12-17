@@ -1,6 +1,6 @@
 # FitBay 协作入口
 
-用简体中文。在这个仓库开始会话时先读 [using-superpowers](.agents/skills/using-superpowers/SKILL.md) 和 [Codex 适配](.agents/skills/using-superpowers/references/codex-tools.md)。按任务加载 [对应技能](.agents/skills/说明.md)，工具列表未刷新时直接读仓库内的 SKILL.md。用户明确要求和项目约束优先。
+用简体中文。按需使用[项目技能](.agents/skills/说明.md)。
 
 ## 开工与续做
 
@@ -11,9 +11,9 @@
 ## 按任务选择流程
 
 - 新平台、新组件或大改动先按[开发流程](docs/开发流程.md#大改动前按需求选工具)在线调研相关 Skill、MCP、CLI 和成熟开源项目，按需选用。同步飞书时区分规划和已交付功能，清理失效参考记录并保留必要的许可与来源。
-- 新功能或行为调整用 `brainstorming` 核对现状和取舍。实质性方案确认后用 `writing-plans`，获准实施后按 `executing-plans` 逐项执行。设计和计划放在 [docs/superpowers](docs/superpowers/README.md)。
-- 缺陷先用 `systematic-debugging` 复现并定位原因。功能和修复都按 `test-driven-development` 先看测试因预期原因失败，再最小实现、复测、重构。纯文档核对事实、路径和链接。
-- 审查先比对需求，再检查质量和回归。收到意见先核实。交付前用 `verification-before-completion` 运行适用检查，记录实际结果、缺口与提交。收尾用 `finishing-a-development-branch`，默认保留本地分支。
+- 新功能先核对现状、范围和验收方式。历史[设计和计划](docs/superpowers/README.md)可供参考。
+- 缺陷先复现，定位原因后补回归测试，修复并复测。纯文档核对事实、路径和链接。
+- 审查先比对需求，再检查质量和回归。收到意见先核实。交付前运行适用检查，记录结果和未验证项。默认保留本地分支。
 
 ## FitBay 边界
 

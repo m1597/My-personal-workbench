@@ -92,7 +92,6 @@ FitBay 是 Windows 桌面工作台。顶部「组件」菜单可以打开 Music�
 | eSearch                 | 工具集     | 功能借鉴   | 后续参考框选微调、标注与贴图缩放，独立实现交互。                             | [仓库](https://github.com/xushengfeng/eSearch)                 |
 | STranslate              | 工具集     | 功能借鉴   | 调研了划词、截图翻译和 OCR 的工作流，工具集用现有桌面能力实现。              | [仓库](https://github.com/STranslate/STranslate)               |
 | electron-builder        | 开发与交付 | 直接使用   | 构建 FitBay 和组件的 Windows 安装程序。                                      | [仓库](https://github.com/electron-userland/electron-builder)  |
-| Superpowers             | 开发与交付 | 直接使用   | 用项目技能组织需求讨论、实施计划、测试、审查和交付验证。                     | [仓库](https://github.com/obra/superpowers)                    |
 
 ## 反馈实际差异
 

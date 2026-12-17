@@ -41,12 +41,12 @@
 
 交付代码为 `236bfc8c`，基线 `2bac2174`。保留原安装版、旧测试包和已有的功能说明书改动。没有发布、推送、代装或上传构建。试用目录相对于仓库上一级的 FitBay 文件夹。
 
-| 入口 | 使用方式 |
-| --- | --- |
-| `release/windows/FitBay-Candidate-236bfc8c-win-x64.zip` | Windows x64，解压全部内容并打开根目录 FitBay.exe，使用独立资料目录。含 Music、工具集、素材库和工作流。 |
-| `release/windows/FitBay-Toolkit-Setup-0.2.8-236bfc8c-x64.exe` | 单独的工具集试装包。体验完整工作台时不必安装。 |
-| `release/mobile/FitBay-Music-0.1.2-arm64.apk` | Android ARM64 本地测试签名。包名和签名证书与 0.1.1 一致，版本号已递增。 |
-| `release/试用指南-236bfc8c/index.html` | 本地操作图解，22 张程序截图。360、780、1280 像素宽度实测加载、放大、关闭和横向溢出。 |
+| 入口                                                          | 使用方式                                                                                               |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `release/windows/FitBay-Candidate-236bfc8c-win-x64.zip`       | Windows x64，解压全部内容并打开根目录 FitBay.exe，使用独立资料目录。含 Music、工具集、素材库和工作流。 |
+| `release/windows/FitBay-Toolkit-Setup-0.2.8-236bfc8c-x64.exe` | 单独的工具集试装包。体验完整工作台时不必安装。                                                         |
+| `release/mobile/FitBay-Music-0.1.2-arm64.apk`                 | Android ARM64 本地测试签名。包名和签名证书与 0.1.1 一致，版本号已递增。                                |
+| `release/试用指南-236bfc8c/index.html`                        | 本地操作图解，22 张程序截图。360、780、1280 像素宽度实测加载、放大、关闭和横向溢出。                   |
 
 ### 按使用路径验证
 

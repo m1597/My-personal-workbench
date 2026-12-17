@@ -30,7 +30,7 @@ npm run dev:web
 
 ## 开始开发
 
-本项目使用 [Superpowers](https://github.com/obra/superpowers)。在一个项目会话里说明想改的入口、目前表现与期望结果。先看[开发流程](docs/开发流程.md)和[版本差异与待验项](docs/需求与规划.md)。[项目技能](.agents/skills/说明.md)随仓库提供，无需另装全局插件。
+在一个项目会话里说明想改的入口、目前表现与期望结果。先看[开发流程](docs/开发流程.md)和[版本差异与待验项](docs/需求与规划.md)。[项目技能](.agents/skills/说明.md)随仓库提供，无需另装全局插件。
 
 已验证 Windows、Node **24.19.0**、npm **11.17.0**。在仓库目录执行：
 
@@ -67,7 +67,7 @@ npm ci 按锁文件安装，通过项目 postinstall 下载 Electron，不安装
 - [设计规范](docs/设计规范.md)：设计参数与交互状态。
 - [视觉验收与社区评估](docs/视觉验收与社区评估.md)：后台截图、DPI 模拟、skill 和组件边界。
 - [技术决策](docs/技术决策.md)：选择、取舍与历史。
-- [Superpowers 设计与计划](docs/superpowers/README.md)记录行为变更和续做进度。
+- [设计与计划](docs/superpowers/README.md)记录行为变更和续做进度。
 - [任务记录](docs/任务记录.md)：验收证据与提交。
 - [数据与交付](docs/数据与交付.md)：存放、备份、更新与未来发布。
 - [第三方来源](docs/第三方来源.md)：实际复用与许可证。
